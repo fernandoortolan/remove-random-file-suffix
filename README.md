@@ -20,8 +20,8 @@ image.jpg
 
 The project consists of two main scripts:
 
-* **analyze_suffixes.py** – Scans all files recursively and exports the detected suffixes for inspection.
-* **remove_suffix.py** – Removes unwanted suffixes from filenames and generates a CSV log containing every renamed file.
+* `analyze_suffixes.py` – Scans all files recursively and exports the detected suffixes for inspection.
+* `remove_suffix.py` – Removes unwanted suffixes from filenames and generates a CSV log containing every renamed file.
 
 ## How it works
 
@@ -37,8 +37,8 @@ The script recursively scans the current directory (or another directory if you 
 
 All detected suffixes are separated into two files:
 
-* **small_suffixes.txt** – suffixes with **8 characters or fewer**
-* **large_suffixes.txt** – suffixes with **more than 8 characters**
+* `small_suffixes.txt` – suffixes with **8 characters or fewer**
+* `large_suffixes.txt` – suffixes with **more than 8 characters**
 
 Both files are sorted by suffix length, making it easy to review the results before performing any file renaming.
 
@@ -47,16 +47,15 @@ Example:
 ```
 small_suffixes.txt
 ------------------
-.txt
-.png
 .jpg
+.png
 .pdf
 
 large_suffixes.txt
 ------------------
-.kSvtWR4sji030JF0qjQ9
-.7Hsd83Jd9L
 .ABC123XYZ
+.7Hsd83Jd9L
+.kSvtWR4sji030JF0qjQ9
 ```
 
 Review these files to ensure the detected suffixes match your expectations.
@@ -71,7 +70,7 @@ Run:
 python remove_suffix.py
 ```
 
-The script recursively scans all files and removes every suffix that is **not listed in ****`small_suffixes.txt`**.
+The script recursively scans all files and removes every suffix that is **not listed in** `small_suffixes.txt`.
 
 Each renamed file is recorded in a CSV log, for example:
 
