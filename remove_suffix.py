@@ -1,7 +1,7 @@
 import csv
 import datetime
-from pathlib import Path
 import time
+from pathlib import Path
 
 import helpers
 
@@ -13,7 +13,7 @@ directory = Path.cwd()
 print("Starting file rename process...")
 print(f"Scanning directory: {directory}")
 
-valid_suffixes = helpers.read_file_to_list('small_suffixes.txt')
+valid_suffixes = helpers.read_file_to_list("small_suffixes.txt")
 
 renamed_files = []
 renamed_files_count = 0
@@ -28,11 +28,17 @@ for file in directory.rglob("*"):
         for suffix in file.suffixes:
             # print(f"suffix: {suffix}")
             if suffix not in valid_suffixes:
-                new_file_name = file_name.replace(suffix, '')
+                new_file_name = file_name.replace(suffix, "")
                 # print(f"new_file_name: {new_file_name}")
                 new_file_path = file.with_name(new_file_name)
                 # print(f"new_file_path: {new_file_path}")
-                renamed_files.append({"original_file_path": file, "new_file_path": new_file_path, "suffix_removed": suffix})
+                renamed_files.append(
+                    {
+                        "original_file_path": file,
+                        "new_file_path": new_file_path,
+                        "suffix_removed": suffix,
+                    }
+                )
                 file.rename(new_file_path)
                 renamed_files_count += 1
 

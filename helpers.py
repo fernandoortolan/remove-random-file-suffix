@@ -17,7 +17,7 @@ def read_file_to_list(filename: str) -> list[str]:
     lines = []
 
     try:
-        with open(filename, 'r') as file:
+        with open(filename, "r") as file:
             for line in file:
                 cleaned_line = line.rstrip("\n")
                 lines.append(cleaned_line)

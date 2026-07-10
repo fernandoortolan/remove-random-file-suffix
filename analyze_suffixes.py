@@ -1,5 +1,5 @@
-from pathlib import Path
 import time
+from pathlib import Path
 
 start_time = time.perf_counter()
 
@@ -22,13 +22,13 @@ for file in directory.rglob("*"):
 
 print("Writing results...")
 
-with open('large_suffixes.txt', 'w') as file:
+with open("large_suffixes.txt", "w") as file:
     suffixes_ordered_by_len = sorted(large_suffixes, key=len)
     for suffix in suffixes_ordered_by_len:
         file.write(str(suffix))
         file.write("\n")
 
-with open('small_suffixes.txt', 'w') as file:
+with open("small_suffixes.txt", "w") as file:
     suffixes_ordered_by_len = sorted(small_suffixes, key=len)
     for suffix in suffixes_ordered_by_len:
         file.write(str(suffix))
